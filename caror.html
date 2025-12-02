@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carol | 기업 브랜딩 마케팅 파트너</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fdf8f6',
+                            100: '#fbeee9',
+                            200: '#f6dcd6',
+                            300: '#efc0b7',
+                            400: '#e59a8e',
+                            500: '#d86f60',
+                            600: '#c05646', // Primary Brand Color (Terracotta)
+                            700: '#a04234',
+                            800: '#85392e',
+                            900: '#6f322a',
+                        },
+                        accent: {
+                            100: '#fffbea',
+                            400: '#faca15', // Sticky note yellow
+                            500: '#eab308',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAFAF9; /* Warm neutral background */
+            color: #1C1917;
+            scroll-behavior: smooth;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .step-card {
+            transition: all 0.3s ease;
+        }
+        .step-card.active {
+            border-left: 4px solid #c05646;
+            background-color: #fff;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .service-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+    <!-- Chosen Palette: Warm Terracotta & Neutrals (Professional, Grounded, yet Modern) -->
+    <!-- Application Structure Plan: 
+         1. Hero Section: Immediate Value Proposition and Identity.
+         2. "Why Carol" Dashboard: Interactive charts visualizing the intangible benefits (Trust, Growth, Balance) to make the text concrete.
+         3. Process Interaction: A vertical stepper that updates a detail view, simplifying the 3-step text into an explorable flow.
+         4. Service Matrix: A clear grid layout for the 4 core services with hover details.
+         5. Contact Card: Digital business card format for easy actionable takeaways.
+         User Flow: Learn WHO -> Understand WHY (Visuals) -> See HOW (Process) -> Explore WHAT (Services) -> ACT (Contact).
+    -->
+    <!-- Visualization & Content Choices:
+         1. Radar Chart (Why Carol): Compares Carol's balanced approach (Strategy, Design, Insight) vs. typical unbalanced competitors.
+         2. Line Chart (Brand Growth): Visualizes the "Long-term Value" concept mentioned in the text (Brand Asset vs Simple Exposure).
+         3. Interactive List (Process): Uses JS to toggle details, keeping the interface clean while allowing deep dives into the 3 steps.
+         4. Grid Layout (Services): Uses Tailwind grid for responsive display of services.
+         CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm border-b border-brand-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <div class="w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">C</div>
+                    <span class="font-bold text-xl tracking-tight text-gray-900">Carol <span class="text-xs font-normal text-gray-500 uppercase tracking-wide">Branding</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-gray-600 hover:text-brand-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Why Carol</a>
+                    <a href="#process" class="text-gray-600 hover:text-brand-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Process</a>
+                    <a href="#services" class="text-gray-600 hover:text-brand-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Services</a>
+                    <a href="#contact" class="bg-brand-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-brand-700 transition-colors shadow-md">문의하기</a>
+                </div>
+                <!-- Mobile menu button logic omitted for brevity, keeping simple for SPA focus -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-gradient-to-br from-brand-50 to-white overflow-hidden">
+        <div class="max-w-7xl mx-auto pt-16 pb-20 px-4 sm:px-6 lg:px-8 text-center lg:text-left lg:flex lg:items-center">
+            <div class="lg:w-1/2">
+                <div class="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider text-brand-600 uppercase bg-brand-100 rounded-full">
+                    Branding Marketing Partner
+                </div>
+                <h1 class="text-4xl tracking-tight font-extrabold text-gray-900 sm:text-5xl md:text-6xl mb-6">
+                    <span class="block">기업 운영 SNS 채널</span>
+                    <span class="block text-brand-600">가장 합리적인 선택</span>
+                </h1>
+                <p class="mt-4 max-w-md mx-auto text-lg text-gray-600 sm:text-xl md:max-w-3xl lg:mx-0">
+                    Carol은 단순 홍보를 넘어 <strong>브랜드 신뢰 형성</strong> 및 <strong>이탈 없는 고객 팬덤 구축</strong>을 돕습니다. 디지털 커뮤니케이션의 핵심 인프라를 지금 구축하세요.
+                </p>
+                <div class="mt-8 flex justify-center lg:justify-start gap-4">
+                    <a href="#contact" class="px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-brand-600 hover:bg-brand-700 md:py-4 md:text-lg shadow-lg transition-all transform hover:-translate-y-1">
+                        무료 상담 신청
+                    </a>
+                    <a href="#about" class="px-8 py-3 border border-gray-300 text-base font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 md:py-4 md:text-lg shadow-sm transition-all">
+                        더 알아보기
+                    </a>
+                </div>
+            </div>
+            <div class="mt-12 lg:mt-0 lg:w-1/2 lg:pl-10">
+                <!-- Abstract visual representation using CSS Grid/Flex instead of image -->
+                <div class="grid grid-cols-2 gap-4 p-4 bg-white rounded-2xl shadow-xl border border-gray-100 transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                    <div class="bg-brand-50 p-6 rounded-xl flex flex-col items-center justify-center text-center">
+                        <span class="text-3xl mb-2">📈</span>
+                        <span class="font-bold text-gray-800">상위 노출</span>
+                        <span class="text-xs text-gray-500 mt-1">SEO 최적화</span>
+                    </div>
+                    <div class="bg-brand-100 p-6 rounded-xl flex flex-col items-center justify-center text-center">
+                        <span class="text-3xl mb-2">🎨</span>
+                        <span class="font-bold text-gray-800">트렌디 디자인</span>
+                        <span class="text-xs text-gray-500 mt-1">카드뉴스/썸네일</span>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-xl flex flex-col items-center justify-center text-center col-span-2">
+                        <span class="text-3xl mb-2">🤝</span>
+                        <span class="font-bold text-gray-800">진정성 있는 스토리텔링</span>
+                        <span class="text-xs text-gray-500 mt-1">고객 팬덤 구축</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section: Why Carol (Data Visualization) -->
+    <section id="about" class="py-16 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Why Carol?</h2>
+                <p class="mt-4 text-lg text-gray-500 max-w-2xl mx-auto">
+                    우리는 단순 대행사가 아닙니다. 데이터와 감각의 조화로 브랜드 자산을 쌓아가는 파트너입니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Chart 1: The Balance -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2 text-center">Carol의 핵심 역량 밸런스</h3>
+                    <p class="text-sm text-gray-500 text-center mb-6">전략, 디자인, 데이터가 결합된 올인원 서비스</p>
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-sm text-gray-600 bg-gray-50 p-3 rounded-lg">
+                        <p><strong>💡 인사이트:</strong> 경쟁사들이 마케팅 기술에만 집중할 때, Carol은 <strong>디자인 감각</strong>과 <strong>스토리텔링</strong>을 더해 브랜드의 품격을 높입니다.</p>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Long term value -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2 text-center">브랜드 자산 가치 성장 그래프</h3>
+                    <p class="text-sm text-gray-500 text-center mb-6">일회성 노출 vs 지속 가능한 브랜딩</p>
+                    <div class="chart-container">
+                        <canvas id="lineChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-sm text-gray-600 bg-gray-50 p-3 rounded-lg">
+                        <p><strong>💡 인사이트:</strong> Carol의 전략은 시간이 지날수록 <strong>누적되는 콘텐츠 자산</strong>을 통해 마케팅 효율과 브랜드 신뢰도를 기하급수적으로 높입니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: 3-Step Process -->
+    <section id="process" class="py-16 bg-brand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <span class="block text-brand-600 font-semibold tracking-wide uppercase text-sm mb-2">Process</span>
+                <h2 class="text-3xl font-extrabold text-gray-900">체계적인 브랜딩 프로세스</h2>
+                <p class="mt-4 text-lg text-gray-600">성공적인 브랜딩을 위해 단계별로 정교하게 설계된 3-Step 프로세스를 경험하세요.</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Step Navigation -->
+                <div class="lg:w-1/3 flex flex-col gap-4">
+                    <button onclick="updateProcess(1)" id="step-btn-1" class="step-card active p-6 rounded-xl text-left bg-white shadow-sm hover:shadow-md border border-transparent">
+                        <div class="flex items-center gap-4">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center font-bold text-lg">1</div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900">분석 및 목표 설정</h4>
+                                <p class="text-sm text-gray-500">기업 정체성 및 시장 진단</p>
+                            </div>
+                        </div>
+                    </button>
+                    <button onclick="updateProcess(2)" id="step-btn-2" class="step-card p-6 rounded-xl text-left bg-white/60 hover:bg-white shadow-sm hover:shadow-md border border-transparent">
+                        <div class="flex items-center gap-4">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-bold text-lg">2</div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900">콘텐츠 컨셉 기획</h4>
+                                <p class="text-sm text-gray-500">톤앤매너 & 아이덴티티 구축</p>
+                            </div>
+                        </div>
+                    </button>
+                    <button onclick="updateProcess(3)" id="step-btn-3" class="step-card p-6 rounded-xl text-left bg-white/60 hover:bg-white shadow-sm hover:shadow-md border border-transparent">
+                        <div class="flex items-center gap-4">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-bold text-lg">3</div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900">제작 · 발행 · 모니터링</h4>
+                                <p class="text-sm text-gray-500">실전 운영 및 피드백</p>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Detail View -->
+                <div class="lg:w-2/3 bg-white rounded-2xl shadow-xl p-8 border border-gray-100 flex flex-col justify-center min-h-[300px]">
+                    <div id="process-content" class="animate-fade-in">
+                        <!-- Dynamic Content will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: What We Do (Services) -->
+    <section id="services" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-extrabold text-gray-900">통합 마케팅 솔루션</h2>
+                <p class="mt-4 text-gray-500">Naver부터 Google까지, 기획부터 디자인까지.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="group bg-gray-50 rounded-xl p-6 hover:bg-green-50 hover:shadow-lg transition-all border border-transparent hover:border-green-200">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4 text-2xl group-hover:scale-110 transition-transform">
+                        ✅
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Naver Blog</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        검색 최적화(SEO) 및 정기 포스팅 관리. 브랜드 블로그를 통해 잠재 고객 유입을 극대화합니다.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="group bg-gray-50 rounded-xl p-6 hover:bg-pink-50 hover:shadow-lg transition-all border border-transparent hover:border-pink-200">
+                    <div class="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center mb-4 text-2xl group-hover:scale-110 transition-transform">
+                        📸
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Instagram</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        브랜드 톤 전략 기획 및 감각적인 피드 관리. 인스타그램 알고리즘에 맞춘 소통형 채널 운영.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="group bg-gray-50 rounded-xl p-6 hover:bg-blue-50 hover:shadow-lg transition-all border border-transparent hover:border-blue-200">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4 text-2xl group-hover:scale-110 transition-transform">
+                        🌐
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Google/WP</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        워드프레스 웹사이트 최적화 및 구글 마케팅. 글로벌 표준에 맞춘 검색 노출 전략.
+                    </p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="group bg-gray-50 rounded-xl p-6 hover:bg-purple-50 hover:shadow-lg transition-all border border-transparent hover:border-purple-200">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4 text-2xl group-hover:scale-110 transition-transform">
+                        🎨
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Trend Design</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        카드뉴스, 썸네일, 배너 제작. 시선을 사로잡는 비주얼로 클릭률(CTR)을 높입니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Contact -->
+    <section id="contact" class="py-20 bg-gray-900 text-white relative overflow-hidden">
+        <!-- Decorative background circle -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-brand-600 opacity-20 blur-3xl"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-gray-800 rounded-3xl shadow-2xl overflow-hidden border border-gray-700">
+                <div class="md:flex">
+                    <div class="md:w-1/2 p-10 bg-brand-600 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">Carol 캐롤</h3>
+                            <p class="text-brand-100">브랜딩 마케팅 파트너</p>
+                        </div>
+                        <div class="mt-8">
+                            <p class="text-3xl font-bold">합리적인 선택,</p>
+                            <p class="text-3xl font-bold">지금 시작하세요.</p>
+                        </div>
+                        <div class="mt-8 pt-8 border-t border-brand-500">
+                            <p class="text-sm text-brand-100">기업 운영 SNS 채널 필수 시대</p>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 p-10 flex flex-col justify-center">
+                        <h4 class="text-lg font-bold text-white mb-6 border-b border-gray-700 pb-2">Contact Information</h4>
+                        <ul class="space-y-6">
+                            <li class="flex items-start">
+                                <span class="text-2xl mr-4">👤</span>
+                                <div>
+                                    <p class="text-xs text-gray-400 uppercase tracking-wide">담당자</p>
+                                    <p class="font-medium text-lg">박은애 <span class="text-sm text-gray-400">브랜딩 마케터</span></p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-2xl mr-4">📞</span>
+                                <div>
+                                    <p class="text-xs text-gray-400 uppercase tracking-wide">Mobile</p>
+                                    <p class="font-medium text-lg">010-9245-1020</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-2xl mr-4">✉️</span>
+                                <div>
+                                    <p class="text-xs text-gray-400 uppercase tracking-wide">Email</p>
+                                    <p class="font-medium text-lg text-brand-300">codeorange2020@naver.com</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-2xl mr-4">🏢</span>
+                                <div>
+                                    <p class="text-xs text-gray-400 uppercase tracking-wide">Address</p>
+                                    <p class="font-medium">서울 강동구 천호대로 1057 Trebel</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <p class="text-gray-400 text-sm">© 2024 Carol Branding. All rights reserved.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Data for Process Section
+        const processSteps = {
+            1: {
+                title: "브랜드 분석 및 목표 설정",
+                subtitle: "The Foundation",
+                desc: "성공적인 마케팅의 시작은 정확한 진단입니다. 기업의 정체성, 시장 내 포지션, 그리고 타겟 고객의 숨겨진 니즈까지 다각도로 분석하여 흔들리지 않는 목표를 설정합니다.",
+                points: ["기업 정체성(Identity) 진단", "시장 포지셔닝 분석", "타겟 고객 인사이트 도출"],
+                icon: "📊"
+            },
+            2: {
+                title: "콘텐츠 컨셉 기획",
+                subtitle: "Creative Strategy",
+                desc: "분석된 데이터를 바탕으로 우리 브랜드만의 색깔을 입힙니다. 브랜드 톤앤매너를 규정하고, 메시지 구조를 설계하며, 비주얼 무드 보드를 통해 통일된 아이덴티티를 구축합니다.",
+                points: ["브랜드 톤 & 보이스 설정", "핵심 메시지 구조화", "비주얼 무드 보드 검토"],
+                icon: "🎨"
+            },
+            3: {
+                title: "제작 · 발행 · 모니터링",
+                subtitle: "Execution & Feedback",
+                desc: "기획된 전략을 현실로 만듭니다. 카드뉴스, 블로그 포스팅 등 채널별 최적화된 콘텐츠를 제작 및 발행하고, 지속적인 성과 모니터링을 통해 효율을 극대화합니다.",
+                points: ["채널별 최적화 콘텐츠 제작", "정기적인 발행 및 관리", "데이터 기반 성과 피드백"],
+                icon: "🚀"
+            }
+        };
+
+        // Process Update Function
+        function updateProcess(step) {
+            // Update Buttons
+            document.querySelectorAll('.step-card').forEach((btn, index) => {
+                if (index + 1 === step) {
+                    btn.classList.add('active', 'border-l-4', 'border-brand-600', 'bg-white');
+                    btn.classList.remove('bg-white/60');
+                    btn.querySelector('.rounded-full').classList.remove('bg-gray-200', 'text-gray-600');
+                    btn.querySelector('.rounded-full').classList.add('bg-brand-100', 'text-brand-600');
+                } else {
+                    btn.classList.remove('active', 'border-l-4', 'border-brand-600', 'bg-white');
+                    btn.classList.add('bg-white/60');
+                    btn.querySelector('.rounded-full').classList.add('bg-gray-200', 'text-gray-600');
+                    btn.querySelector('.rounded-full').classList.remove('bg-brand-100', 'text-brand-600');
+                }
+            });
+
+            // Update Content with Fade Effect
+            const contentDiv = document.getElementById('process-content');
+            contentDiv.style.opacity = '0';
+            
+            setTimeout(() => {
+                const data = processSteps[step];
+                contentDiv.innerHTML = `
+                    <div class="flex items-center mb-6">
+                        <span class="text-5xl mr-4">${data.icon}</span>
+                        <div>
+                            <span class="text-brand-600 font-bold tracking-wider uppercase text-xs">${data.subtitle}</span>
+                            <h3 class="text-2xl font-bold text-gray-900">${data.title}</h3>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-8 border-b border-gray-100 pb-6">
+                        ${data.desc}
+                    </p>
+                    <ul class="space-y-3">
+                        ${data.points.map(point => `
+                            <li class="flex items-center text-gray-700 font-medium">
+                                <span class="w-2 h-2 bg-brand-500 rounded-full mr-3"></span>
+                                ${point}
+                            </li>
+                        `).join('')}
+                    </ul>
+                `;
+                contentDiv.style.opacity = '1';
+            }, 200);
+        }
+
+        // Initialize Charts when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Process Section
+            updateProcess(1);
+
+            // Chart 1: Radar Chart (Capabilities)
+            const radarCtx = document.getElementById('radarChart').getContext('2d');
+            new Chart(radarCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['전략 기획', '비주얼 디자인', '데이터 분석', '스토리텔링', '소통/관리'],
+                    datasets: [{
+                        label: 'Carol 캐롤',
+                        data: [95, 90, 85, 95, 90],
+                        fill: true,
+                        backgroundColor: 'rgba(192, 86, 70, 0.2)',
+                        borderColor: 'rgb(192, 86, 70)',
+                        pointBackgroundColor: 'rgb(192, 86, 70)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(192, 86, 70)'
+                    }, {
+                        label: '일반 대행사',
+                        data: [60, 50, 40, 55, 70],
+                        fill: true,
+                        backgroundColor: 'rgba(156, 163, 175, 0.2)',
+                        borderColor: 'rgb(156, 163, 175)',
+                        pointBackgroundColor: 'rgb(156, 163, 175)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(156, 163, 175)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: { display: true },
+                            suggestedMin: 0,
+                            suggestedMax: 100,
+                            ticks: { display: false } // Hide numbers for cleaner look
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Line Chart (Growth)
+            const lineCtx = document.getElementById('lineChart').getContext('2d');
+            new Chart(lineCtx, {
+                type: 'line',
+                data: {
+                    labels: ['1개월', '3개월', '6개월', '12개월', '24개월'],
+                    datasets: [{
+                        label: 'Carol (브랜딩 누적 효과)',
+                        data: [10, 25, 50, 85, 120],
+                        borderColor: 'rgb(192, 86, 70)',
+                        backgroundColor: 'rgba(192, 86, 70, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }, {
+                        label: '단순 노출 광고',
+                        data: [30, 20, 25, 15, 10],
+                        borderColor: 'rgb(156, 163, 175)',
+                        backgroundColor: 'transparent',
+                        borderDash: [5, 5],
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += '브랜드 가치 지수 ' + context.parsed.y;
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: '브랜드 신뢰 및 자산 가치' }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
